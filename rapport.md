@@ -49,7 +49,7 @@ L’audit npm courant signale aussi une vulnérabilité ReDoS dans `effect@3.20.
 
 ### Compteur et probabilité
 
-Le compteur React démarre à zéro, s’incrémente de 1 ou 5, décrémente sans passer sous zéro et peut être réinitialisé. Le taux accepte la forme `numérateur/dénominateur` (par exemple `1/256`). Pour `n` rencontres indépendantes et une probabilité `p` par rencontre, l’interface affiche :
+Le compteur React démarre à zéro, s’incrémente de 1 ou 5, décrémente sans passer sous zéro et peut être réinitialisé. Le taux est initialisé à `1/8192` et propose des boutons de preset pour les taux classiques `1/8192` et `1/4096`, tout en permettant une saisie personnalisée sous la forme `numérateur/dénominateur` (par exemple `1/256`). Pour `n` rencontres indépendantes et une probabilité `p` par rencontre, l’interface affiche :
 
 ```text
 P(au moins une trouvaille) = 1 - (1 - p)^n
@@ -145,7 +145,7 @@ L’interface utilise une palette blanche et noire, avec le rouge comme accent p
 ## 7. Parcours de démonstration
 
 1. Créer deux comptes dans deux navigateurs ou profils privés.
-2. Dans le tableau de chasse, essayer `+1`, `+5`, la décrémentation, la remise à zéro et un taux `1/256`.
+2. Dans le tableau de chasse, essayer `+1`, `+5`, la décrémentation, la remise à zéro, les presets `1/8192` et `1/4096`, ainsi qu’un taux personnalisé `1/256`.
 3. Envoyer un message dans un salon, puis rejoindre ce salon avec le second compte ; l’historique doit apparaître.
 4. Déclarer une trouvaille depuis un compte ; l’annonce est enregistrée et apparaît sur l’autre tableau via le long polling.
 5. Redémarrer l’API sans supprimer le volume PostgreSQL : les messages et annonces sont toujours présents.

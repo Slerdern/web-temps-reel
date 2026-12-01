@@ -129,7 +129,7 @@ export default function App() {
 
 function HuntDashboard({ user, onLogout }: { user: User; onLogout: () => void }) {
   const [count, setCount] = useState(0);
-  const [odds, setOdds] = useState("1/256");
+  const [odds, setOdds] = useState("1/8192");
   const [pokemonName, setPokemonName] = useState("");
   const [notifications, setNotifications] = useState<ShinyNotification[]>([]);
   const [findError, setFindError] = useState("");
@@ -219,7 +219,28 @@ function HuntDashboard({ user, onLogout }: { user: User; onLogout: () => void })
             <button className="count-main" onClick={() => setCount((value) => value + 1)}>+1 rencontre</button>
             <button aria-label="Ajouter cinq rencontres" onClick={() => setCount((value) => value + 5)}>+5</button>
           </div>
-          <div className="odds-row"><label htmlFor="odds">Taux de rencontre</label><input id="odds" value={odds} onChange={(event) => setOdds(event.target.value)} aria-label="Taux de rencontre, par exemple 1/256" /><span>ex. 1/256</span></div>
+          <div className="odds-row">
+            <label htmlFor="odds">Taux de rencontre</label>
+            <div className="odds-controls">
+              <div className="odds-input-group">
+                <input id="odds" value={odds} onChange={(event) => setOdds(event.target.value)} aria-label="Taux de rencontre, par exemple 1/256" />
+                <span>personnalisé</span>
+              </div>
+              <div className="odds-presets" aria-label="Taux prédéfinis">
+                {["1/8192", "1/4096"].map((preset) => (
+                  <button
+                    key={preset}
+                    type="button"
+                    className={odds === preset ? "selected" : ""}
+                    aria-pressed={odds === preset}
+                    onClick={() => setOdds(preset)}
+                  >
+                    {preset}
+                  </button>
+                ))}
+              </div>
+            </div>
+          </div>
           <div className="probability"><div><span>Chance d’en avoir déjà trouvé un</span><b>{probability === null ? "—" : `${probability.toFixed(2)} %`}</b></div><div className="progress-track"><div style={{ width: `${Math.min(probability ?? 0, 100)}%` }} /></div><small>Estimation théorique après {count.toLocaleString("fr-FR")} rencontres indépendantes.</small></div>
           <form className="found-form" onSubmit={validateFind}>
             <label htmlFor="pokemon">Vous l’avez trouvé ?</label>
