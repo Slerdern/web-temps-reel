@@ -322,9 +322,9 @@ export default function App() {
   }
 
   return (
-    <main className="landing">
+    <main className="landing" id="home">
       <header className="topbar">
-        <a className="brand" href="#" aria-label={t.home}>
+        <a className="brand" href="#home" aria-label={t.home}>
           <span className="brand-ball">✦</span> shiny<span>hunt</span>
         </a>
         <div className="top-actions">
@@ -377,7 +377,7 @@ export default function App() {
           <small className="privacy-note">{t.passwordPrivacy}</small>
         </form>
       </section>
-      <footer className="footer"><a className="brand" href="#"><span className="brand-ball">✦</span> shiny<span>hunt</span></a><span>{t.footerTagline}</span><span>{t.oneEncounter}</span></footer>
+      <footer className="footer"><a className="brand" href="#home"><span className="brand-ball">✦</span> shiny<span>hunt</span></a><span>{t.footerTagline}</span><span>{t.oneEncounter}</span></footer>
     </main>
   );
 }
@@ -576,7 +576,7 @@ function HuntDashboard({
     return (
       <main className="dashboard profile-page">
         <header className="dash-header">
-          <a className="brand" href="#"><span className="brand-ball">✦</span> shiny<span>hunt</span></a>
+          <a className="brand" href="#hunt" onClick={(event) => { event.preventDefault(); setActivePage("hunt"); }}><span className="brand-ball">✦</span> shiny<span>hunt</span></a>
           <div className="account-menu">
             <span>{user.username}</span>
             <LanguageToggle language={language} setLanguage={setLanguage} label={t.language} />
@@ -656,7 +656,7 @@ function HuntDashboard({
   return (
     <main className="dashboard">
       <header className="dash-header">
-        <a className="brand" href="#"><span className="brand-ball">✦</span> shiny<span>hunt</span></a>
+        <a className="brand" href="#hunt" onClick={(event) => { event.preventDefault(); setActivePage("hunt"); }}><span className="brand-ball">✦</span> shiny<span>hunt</span></a>
         <div className="account-menu"><span className="user-badge">✧</span><span>{language === "fr" ? "Salut" : "Hi"}, <b>{user.username}</b></span><button type="button" onClick={() => setActivePage("profile")}>{t.myProfile}</button><LanguageToggle language={language} setLanguage={setLanguage} label={t.language} /><ThemeToggle theme={theme} onToggle={onToggleTheme} language={language} /><button onClick={onLogout}>{t.logout}</button></div>
       </header>
       <div className="dash-heading"><div><p className="eyebrow"><span className="live-dot" /> {t.huntBook}</p><h1>{t.dashboardTitle}<br /><em>{t.dashboardEmphasis}</em></h1></div><div className="date-stamp">✳ <span>{t.eachEncounter}</span></div></div>

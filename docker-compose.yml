@@ -6,7 +6,7 @@ services:
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-change-me}
       POSTGRES_DB: ${POSTGRES_DB:-shiny_hunt}
     volumes:
-      - postgres_data:/var/lib/postgresql/data
+      - postgres_data_Gweltaz:/var/lib/postgresql/data
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-shiny} -d ${POSTGRES_DB:-shiny_hunt}"]
       interval: 5s
@@ -49,4 +49,4 @@ services:
       - api
 
 volumes:
-  postgres_data:
+  postgres_data_Gweltaz:

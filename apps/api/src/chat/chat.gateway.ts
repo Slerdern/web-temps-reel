@@ -1,4 +1,4 @@
-import { Logger } from "@nestjs/common";
+import { Logger, UnauthorizedException } from "@nestjs/common";
 import {
   ConnectedSocket,
   MessageBody,
@@ -58,7 +58,20 @@ export class ChatGateway implements OnGatewayConnection {
       client.disconnect(true);
       return;
     }
-    client.data.user = await this.auth.getUser(payload.sub);
+    try {
+      client.data.user = await this.auth.getUser(payload.sub);
+    } catch (error) {
+      if (error instanceof UnauthorizedException) {
+        this.logger.warn("Chat socket disconnected because its account no longer exists.");
+      } else {
+        this.logger.error(
+          "Could not authenticate chat socket.",
+          error instanceof Error ? error.stack : undefined
+        );
+      }
+      client.disconnect(true);
+      return;
+    }
     this.logger.debug(`Dresseur connecté au chat : ${client.data.user.username}`);
   }
 
