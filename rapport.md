@@ -110,6 +110,18 @@ docker compose down -v
 
 PostgreSQL doit être démarré localement et le `.env` doit contenir un `DATABASE_URL` correspondant à votre instance, `JWT_SECRET` (32 caractères minimum), `API_PORT=4000`, `WEB_ORIGIN=http://localhost:5173` et `NODE_ENV=development`.
 
+Pour generer le JWT_SECRET : 
+
+```
+if (-not (Test-Path .env)) { Copy-Item .env.example .env }
+$jwtSecret = [Convert]::ToBase64String([Security.Cryptography.RandomNumberGenerator]::GetBytes(48))
+$envPath = Join-Path (Get-Location) '.env'
+$content = [IO.File]::ReadAllText($envPath)
+$content = [regex]::Replace($content, '(?m)^JWT_SECRET=.*$', "JWT_SECRET=$jwtSecret")
+[IO.File]::WriteAllText($envPath, $content, [Text.UTF8Encoding]::new($false))
+docker compose up --build -d
+```
+
 ```powershell
 npm install
 npm run db:push
