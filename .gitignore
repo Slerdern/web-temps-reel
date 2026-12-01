@@ -1,0 +1,9 @@
+node_modules/
+dist/
+coverage/
+.env
+.env.*
+!.env.example
+apps/web/dist/
+apps/api/src/generated/prisma/
+apps/api/prisma/*.db

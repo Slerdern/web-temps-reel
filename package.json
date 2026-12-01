@@ -1,0 +1,17 @@
+{
+  "name": "shiny-hunt",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "build": "npm run build -w @shiny/shared && npm run build -w @shiny/api && npm run build -w @shiny/web",
+    "dev": "npm run build -w @shiny/shared && concurrently -k -n api,web \"npm run start:dev -w @shiny/api\" \"npm run dev -w @shiny/web\"",
+    "db:push": "npm run db:push -w @shiny/api"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  }
+}

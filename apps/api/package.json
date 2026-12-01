@@ -1,0 +1,42 @@
+{
+  "name": "@shiny/api",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "start:dev": "dotenv -e ../../.env -- nest start --watch",
+    "build": "prisma generate && nest build",
+    "start:prod": "node dist/main.js",
+    "db:push": "dotenv -e ../../.env -- prisma db push",
+    "db:push:container": "prisma db push"
+  },
+  "dependencies": {
+    "@nestjs/common": "^11.0.11",
+    "@nestjs/core": "^11.0.11",
+    "@nestjs/jwt": "^11.0.0",
+    "@nestjs/platform-express": "^11.0.11",
+    "@nestjs/platform-socket.io": "^11.0.11",
+    "@nestjs/websockets": "^11.0.11",
+    "@prisma/adapter-pg": "^7.10.1",
+    "@prisma/client": "^7.10.1",
+    "@shiny/shared": "1.0.0",
+    "bcryptjs": "^2.4.3",
+    "cookie": "^1.0.2",
+    "cookie-parser": "^1.4.7",
+    "helmet": "^8.0.0",
+    "pg": "^8.23.1",
+    "reflect-metadata": "^0.2.2",
+    "rxjs": "^7.8.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@nestjs/cli": "^11.0.5",
+    "@types/bcryptjs": "^2.4.6",
+    "@types/cookie-parser": "^1.4.8",
+    "@types/express": "^5.0.0",
+    "@types/node": "^22.13.4",
+    "@types/pg": "^8.23.1",
+    "dotenv-cli": "^8.0.0",
+    "prisma": "^7.10.1",
+    "typescript": "^5.7.3"
+  }
+}

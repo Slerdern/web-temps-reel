@@ -1,0 +1,43 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model User {
+  id           String        @id @default(uuid())
+  username     String        @unique
+  passwordHash String
+  createdAt    DateTime      @default(now())
+  messages     ChatMessage[]
+  finds        ShinyFind[]
+}
+
+model ChatMessage {
+  id        BigInt   @id @default(autoincrement())
+  roomId    String
+  authorId  String
+  author    String
+  content   String   @db.VarChar(1000)
+  createdAt DateTime @default(now())
+  user      User     @relation(fields: [authorId], references: [id], onDelete: Cascade)
+
+  @@index([roomId, id])
+}
+
+model ShinyFind {
+  id              BigInt   @id @default(autoincrement())
+  userId          String
+  username        String
+  pokemonName     String   @db.VarChar(60)
+  encounters      Int
+  oddsNumerator   Int
+  oddsDenominator Int
+  createdAt       DateTime @default(now())
+  user            User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([id])
+}

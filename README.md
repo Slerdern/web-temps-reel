@@ -1,5 +1,7 @@
 # Web Temps Réel — Master 2 Architecte logiciel / Informaticien web
 
+> L’implémentation du projet fil rouge est adaptée à la chasse aux Pokémon chromatiques sous le nom **ShinyHunt**. Le code NestJS/React, le lancement Docker et les choix d’architecture sont décrits dans [`rapport.md`](rapport.md).
+
 ## Séquence pédagogique : 3 × 3 heures
 
 ## Objectifs du module
