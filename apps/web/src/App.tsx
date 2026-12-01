@@ -16,12 +16,25 @@ interface User {
 }
 
 type AuthMode = "login" | "register";
+type Theme = "light" | "dark";
 
 export default function App() {
   const [user, setUser] = useState<User | null>(null);
   const [checkingSession, setCheckingSession] = useState(true);
   const [authMode, setAuthMode] = useState<AuthMode>("login");
   const [authError, setAuthError] = useState("");
+  const [theme, setTheme] = useState<Theme>(() =>
+    localStorage.getItem("shinyhunt-theme") === "dark" ? "dark" : "light"
+  );
+
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme;
+    localStorage.setItem("shinyhunt-theme", theme);
+    document.querySelector('meta[name="theme-color"]')?.setAttribute(
+      "content",
+      theme === "dark" ? "#111214" : "#ffffff"
+    );
+  }, [theme]);
 
   useEffect(() => {
     fetch("/api/auth/me", { credentials: "include" })
@@ -64,8 +77,14 @@ export default function App() {
     setUser(null);
   };
 
+  const toggleTheme = () => {
+    setTheme((current) => current === "light" ? "dark" : "light");
+  };
+
   if (checkingSession) return <main className="loading">Chargement de votre carnet…</main>;
-  if (user) return <HuntDashboard user={user} onLogout={logout} />;
+  if (user) {
+    return <HuntDashboard user={user} onLogout={logout} theme={theme} onToggleTheme={toggleTheme} />;
+  }
 
   return (
     <main className="landing">
@@ -73,7 +92,10 @@ export default function App() {
         <a className="brand" href="#" aria-label="Shiny Hunt accueil">
           <span className="brand-ball">✦</span> shiny<span>hunt</span>
         </a>
-        <a className="top-link" href="#connexion">Rejoindre la communauté <span>↗</span></a>
+        <div className="top-actions">
+          <a className="top-link" href="#connexion">Rejoindre la communauté <span>↗</span></a>
+          <ThemeToggle theme={theme} onToggle={toggleTheme} />
+        </div>
       </header>
       <section className="hero">
         <div className="hero-copy">
@@ -127,7 +149,17 @@ export default function App() {
   );
 }
 
-function HuntDashboard({ user, onLogout }: { user: User; onLogout: () => void }) {
+function HuntDashboard({
+  user,
+  onLogout,
+  theme,
+  onToggleTheme
+}: {
+  user: User;
+  onLogout: () => void;
+  theme: Theme;
+  onToggleTheme: () => void;
+}) {
   const [count, setCount] = useState(0);
   const [odds, setOdds] = useState("1/8192");
   const [pokemonName, setPokemonName] = useState("");
@@ -207,7 +239,7 @@ function HuntDashboard({ user, onLogout }: { user: User; onLogout: () => void })
     <main className="dashboard">
       <header className="dash-header">
         <a className="brand" href="#"><span className="brand-ball">✦</span> shiny<span>hunt</span></a>
-        <div className="account-menu"><span className="user-badge">✧</span><span>Salut, <b>{user.username}</b></span><button onClick={onLogout}>Déconnexion</button></div>
+        <div className="account-menu"><span className="user-badge">✧</span><span>Salut, <b>{user.username}</b></span><ThemeToggle theme={theme} onToggle={onToggleTheme} /><button onClick={onLogout}>Déconnexion</button></div>
       </header>
       <div className="dash-heading"><div><p className="eyebrow"><span className="live-dot" /> VOTRE CARNET DE CHASSE</p><h1>Votre shiny est<br /><em>presque là !</em></h1></div><div className="date-stamp">✳ <span>Chaque rencontre<br />a son importance.</span></div></div>
       <div className="dashboard-grid">
@@ -376,6 +408,23 @@ function ChatPanel() {
         </div>
       </div>
     </section>
+  );
+}
+
+function ThemeToggle({ theme, onToggle }: { theme: Theme; onToggle: () => void }) {
+  const nextTheme = theme === "light" ? "dark" : "light";
+  return (
+    <button
+      className="theme-toggle"
+      type="button"
+      aria-pressed={theme === "dark"}
+      aria-label={`Activer le mode ${nextTheme === "dark" ? "sombre" : "clair"}`}
+      title={`Activer le mode ${nextTheme === "dark" ? "sombre" : "clair"}`}
+      onClick={onToggle}
+    >
+      <span aria-hidden="true">{theme === "light" ? "☾" : "☀"}</span>
+      <span className="theme-toggle-label">{theme === "light" ? "Mode sombre" : "Mode clair"}</span>
+    </button>
   );
 }
 

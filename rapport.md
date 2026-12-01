@@ -140,7 +140,7 @@ L’interface est disponible à [http://localhost:5173](http://localhost:5173). 
 
 ## 6. Identité visuelle
 
-L’interface utilise une palette blanche et noire, avec le rouge comme accent principal inspiré des Poké Balls : actions, états actifs, compteurs et illustrations. Les fonds restent blancs ou gris très clair pour préserver le contraste et la lisibilité.
+L’interface utilise une palette blanche et noire, avec le rouge comme accent principal inspiré des Poké Balls : actions, états actifs, compteurs et illustrations. Un bouton accessible permet de passer du thème clair au thème sombre ; la préférence est mémorisée dans le navigateur. Les surfaces, textes, bordures et contrastes s’adaptent à chaque thème.
 
 ## 7. Parcours de démonstration
 
