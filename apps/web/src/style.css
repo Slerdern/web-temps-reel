@@ -208,6 +208,46 @@ h1 em, .auth-section h2 em { color: var(--red); font-weight: 600; }
 .chat-compose button span { font-size: 15px; margin-left: 6px; }
 .chat-error { color: var(--red-dark); margin: 0 12px 6px; font-size: 10px; }
 .dash-footer { display: flex; justify-content: space-between; color: #98948a; font-size: 8px; letter-spacing: 1px; padding: 23px 0 0; }
+.language-toggle { display: inline-flex; align-items: center; gap: 5px; min-height: 34px; border: 1px solid var(--line); background: var(--surface); color: var(--muted); padding: 6px 9px; font: inherit; font-size: 10px; }
+.language-toggle:hover { border-color: var(--red); }
+.language-toggle .selected-language { color: var(--red-dark); font-weight: 700; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+.pokemon-autocomplete { position: relative; min-width: 0; }
+.pokemon-autocomplete > input { width: 100%; }
+.pokemon-suggestions { position: absolute; z-index: 20; top: calc(100% + 4px); left: 0; right: 0; max-height: 270px; overflow-y: auto; margin: 0; padding: 4px; list-style: none; background: var(--surface); border: 1px solid var(--line); box-shadow: 0 12px 30px #00000018; }
+.pokemon-suggestions li { display: flex; align-items: center; gap: 9px; padding: 5px 8px; color: var(--text); font-size: 11px; cursor: pointer; }
+.pokemon-suggestions li:hover, .pokemon-suggestions li.active { background: var(--surface-soft); }
+.pokemon-suggestions img, .collection-item img { width: 34px; height: 34px; object-fit: contain; flex: 0 0 auto; }
+.pokemon-suggestions small { margin-left: auto; color: var(--muted); font-size: 9px; }
+.collection-count { color: var(--red-dark); font-size: 10px; font-weight: 700; white-space: nowrap; }
+.collection-add { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; margin: 16px 0 10px; }
+.collection-add .button { padding: 10px 12px; font-size: 10px; white-space: nowrap; }
+.collection-add .button:disabled { opacity: .5; cursor: not-allowed; }
+.collection-sprite { width: 34px; height: 34px; display: inline-grid; place-items: center; color: var(--red); }
+.found-input > .pokemon-autocomplete { min-width: 0; }
+.profile-heading { display: flex; align-items: end; justify-content: space-between; gap: 24px; padding: 42px 0 20px; }
+.profile-heading h1 { margin: 12px 0 7px; font: 700 clamp(32px, 4vw, 48px)/1.1 Manrope, sans-serif; letter-spacing: -2px; }
+.profile-description { max-width: 650px; margin: 0; color: var(--muted); font-size: 12px; line-height: 1.6; }
+.profile-actions { display: flex; align-items: center; gap: 14px; white-space: nowrap; }
+.profile-back { border: 1px solid var(--line); background: var(--surface); color: var(--ink); padding: 9px 12px; font-size: 10px; }
+.profile-search { max-width: 620px; margin: 0 0 26px; }
+.generation-list { display: grid; gap: 28px; }
+.generation-section { min-width: 0; }
+.generation-heading { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; border-bottom: 1px solid var(--line); margin-bottom: 10px; padding-bottom: 8px; }
+.generation-heading h2 { margin: 0; font: 700 17px Manrope, sans-serif; }
+.generation-heading > span { color: var(--muted); font-size: 10px; }
+.pokedex-grid { display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); gap: 7px; }
+.pokedex-cell { position: relative; display: flex; min-width: 0; aspect-ratio: .88; flex-direction: column; align-items: center; justify-content: center; gap: 2px; overflow: hidden; border: 1px solid var(--line); background: var(--surface); color: var(--text); padding: 4px; }
+.pokedex-cell:hover { border-color: var(--red); transform: translateY(-1px); }
+.pokedex-cell.collected { border-color: var(--red); background: var(--red-soft); }
+.pokedex-cell img { display: block; width: min(100%, 68px); height: min(65%, 68px); object-fit: contain; }
+.pokedex-placeholder { display: grid; place-items: center; width: 65%; height: 65%; color: var(--muted); font-size: 22px; }
+.pokedex-number { color: var(--muted); font-size: 8px; }
+.pokedex-name { display: block; max-width: 100%; overflow: hidden; font-size: 9px; text-overflow: ellipsis; white-space: nowrap; }
+.pokedex-check { position: absolute; top: 3px; right: 4px; color: var(--red-dark); font-size: 10px; font-weight: 800; }
+.pokedex-cell:disabled { cursor: progress; opacity: .7; }
+html[data-theme="dark"] .pokemon-suggestions li:hover,
+html[data-theme="dark"] .pokemon-suggestions li.active { background: var(--surface-soft); }
 
 html[data-theme="dark"] .hero-art {
   background: radial-gradient(ellipse at center, #351a1f 0, #24171a 42%, var(--page-bg) 76%);
@@ -265,8 +305,9 @@ html[data-theme="dark"] .chat-compose { border-color: var(--line); }
   body { min-width: 340px; }
   .landing, .dashboard { padding-left: 20px; padding-right: 20px; }
   .topbar, .dash-header { height: 66px; }
-  .top-link { font-size: 10px; }
+  .top-link { display: none; }
   .top-actions { gap: 8px; }
+  .language-toggle { min-height: 30px; padding: 5px 6px; font-size: 9px; }
   .theme-toggle { padding: 7px; }
   .theme-toggle-label { display: none; }
   .hero { grid-template-columns: 1fr; padding: 44px 0 35px; gap: 12px; }
@@ -286,8 +327,10 @@ html[data-theme="dark"] .chat-compose { border-color: var(--line); }
   .footer { flex-wrap: wrap; padding: 19px 0; }
   .footer span:last-child { display: none; }
   .account-menu { gap: 6px; font-size: 10px; }
+  .account-menu .user-badge { display: none; }
+  .account-menu > span:nth-child(2) { font-size: 9px; }
   .account-menu .theme-toggle { margin-left: 0; }
-  .account-menu button { margin-left: 3px; padding: 7px; font-size: 9px; }
+  .account-menu button { margin-left: 0; padding: 6px; font-size: 8px; }
   .dash-heading { padding: 32px 0 22px; }
   .dash-heading h1 { font-size: 36px; letter-spacing: -2px; }
   .date-stamp { display: none; }
@@ -300,6 +343,16 @@ html[data-theme="dark"] .chat-compose { border-color: var(--line); }
   .odds-row label { font-size: 10px; }
   .odds-row input { width: 75px; }
   .found-input { grid-template-columns: 1fr; }
+  .collection-add { grid-template-columns: 1fr; }
+  .profile-heading { align-items: flex-start; flex-direction: column; padding: 30px 0 17px; }
+  .profile-actions { width: 100%; justify-content: space-between; }
+  .profile-search { margin-bottom: 20px; }
+  .generation-list { gap: 22px; }
+  .pokedex-grid { gap: 3px; }
+  .pokedex-cell { aspect-ratio: .8; gap: 1px; padding: 2px 1px; }
+  .pokedex-cell img { width: 100%; height: 62%; }
+  .pokedex-number { font-size: 6px; }
+  .pokedex-name { display: none; }
   .chat-layout { grid-template-columns: 1fr; }
   .room-list { display: flex; overflow-x: auto; border: 0; border-bottom: 1px solid var(--line); gap: 4px; }
   .room-list button { width: auto; flex: 0 0 auto; white-space: nowrap; }

@@ -2,6 +2,8 @@
 
 > L’implémentation du projet fil rouge est adaptée à la chasse aux Pokémon chromatiques sous le nom **ShinyHunt**. Le code NestJS/React, le lancement Docker et les choix d’architecture sont décrits dans [`rapport.md`](rapport.md).
 
+L’interface est disponible en français et en anglais. Le Pokédex utilise l’API publique [Tyradex](https://tyradex.app/) pour l’autocomplétion et les noms localisés des Pokémon ; chaque compte dispose d’une collection personnelle conservée en base de données.
+
 ## Séquence pédagogique : 3 × 3 heures
 
 ## Objectifs du module

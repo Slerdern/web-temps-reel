@@ -14,6 +14,7 @@ model User {
   createdAt    DateTime      @default(now())
   messages     ChatMessage[]
   finds        ShinyFind[]
+  collection   PokemonCollection[]
 }
 
 model ChatMessage {
@@ -33,6 +34,7 @@ model ShinyFind {
   userId          String
   username        String
   pokemonName     String   @db.VarChar(60)
+  pokemonId       Int?
   encounters      Int
   oddsNumerator   Int
   oddsDenominator Int
@@ -40,4 +42,15 @@ model ShinyFind {
   user            User     @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   @@index([id])
+}
+
+model PokemonCollection {
+  id        BigInt   @id @default(autoincrement())
+  userId    String
+  pokemonId Int
+  caughtAt  DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, pokemonId])
+  @@index([userId, caughtAt])
 }

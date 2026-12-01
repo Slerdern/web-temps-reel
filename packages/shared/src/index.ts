@@ -37,8 +37,11 @@ export const chatMessageSchema = z.object({
   content: z.string().trim().min(1).max(1000)
 });
 
+export const pokemonIdSchema = z.number().int().min(1).max(1025);
+
 export const findShinySchema = z.object({
   pokemonName: z.string().trim().min(1).max(60),
+  pokemonId: pokemonIdSchema.optional(),
   encounters: z.number().int().min(1).max(10_000_000),
   oddsNumerator: z.number().int().min(1).max(1_000_000),
   oddsDenominator: z.number().int().min(2).max(1_000_000)
@@ -46,10 +49,30 @@ export const findShinySchema = z.object({
   message: "Le numérateur doit être inférieur au dénominateur."
 });
 
+export const addPokemonToCollectionSchema = z.object({
+  pokemonId: pokemonIdSchema
+});
+
 export type RegisterInput = z.infer<typeof registerSchema>;
 export type LoginInput = z.infer<typeof loginSchema>;
 export type ChatMessageInput = z.infer<typeof chatMessageSchema>;
 export type FindShinyInput = z.infer<typeof findShinySchema>;
+export type AddPokemonToCollectionInput = z.infer<typeof addPokemonToCollectionSchema>;
+
+export interface PokemonCatalogEntry {
+  id: number;
+  generation: number;
+  names: {
+    fr: string;
+    en: string;
+  };
+  sprite: string | null;
+}
+
+export interface CollectedPokemon {
+  pokemonId: number;
+  caughtAt: string;
+}
 
 export interface ChatMessage {
   id: string;
@@ -63,6 +86,7 @@ export interface ShinyNotification {
   id: string;
   username: string;
   pokemonName: string;
+  pokemonId: number | null;
   encounters: number;
   oddsNumerator: number;
   oddsDenominator: number;
