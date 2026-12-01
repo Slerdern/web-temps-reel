@@ -21,12 +21,13 @@ import { PrismaService } from "../prisma/prisma.service";
 import { SESSION_COOKIE } from "../auth/session.guard";
 import { JwtPayload, SessionUser } from "../auth/auth.types";
 import { AuthService } from "../auth/auth.service";
+import { getAllowedOrigins } from "../cors";
 
 type AuthenticatedSocket = Socket & { data: { user?: SessionUser } };
 
 @WebSocketGateway({
   cors: {
-    origin: process.env.WEB_ORIGIN ?? "http://localhost:5173",
+    origin: getAllowedOrigins(),
     credentials: true
   }
 })

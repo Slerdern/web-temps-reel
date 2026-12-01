@@ -91,7 +91,7 @@ export default function App() {
           <div className="sparkle sparkle-a">✦</div><div className="sparkle sparkle-b">✧</div>
           <div className="shiny-orb"><span>✦</span></div>
           <div className="art-caption"><span className="live-dot" /> UN NOUVEAU DÉPART</div>
-          <div className="art-card"><span className="art-card-icon">✧</span><div><b>La prochaine rencontre ?</b><small>Peut-être la bonne.</small></div></div>
+          <div className="art-card"><span className="art-card-icon">✧</span><div><b>Votre shiny ?</b><small>Presque là !</small></div></div>
         </div>
       </section>
       <section className="intro-strip">
@@ -100,7 +100,7 @@ export default function App() {
         <span className="strip-star">✳</span>
       </section>
       <section className="features">
-        <article><span className="feature-mark mark-yellow">↗</span><h2>Chaque pas compte.</h2><p>Un compteur simple pour suivre votre série de rencontres, avec vos propres taux de chance.</p></article>
+        <article><span className="feature-mark mark-red">↗</span><h2>Chaque pas compte.</h2><p>Un compteur simple pour suivre votre série de rencontres, avec vos propres taux de chance.</p></article>
         <article><span className="feature-mark mark-pink">✦</span><h2>Jamais seul dans l’herbe.</h2><p>Dix salons pour partager vos méthodes, vos espoirs et vos meilleures histoires.</p></article>
         <article><span className="feature-mark mark-green">◉</span><h2>La nouvelle se propage.</h2><p>Une trouvaille chromatique est annoncée à toute la communauté, en direct.</p></article>
       </section>
@@ -209,7 +209,7 @@ function HuntDashboard({ user, onLogout }: { user: User; onLogout: () => void })
         <a className="brand" href="#"><span className="brand-ball">✦</span> shiny<span>hunt</span></a>
         <div className="account-menu"><span className="user-badge">✧</span><span>Salut, <b>{user.username}</b></span><button onClick={onLogout}>Déconnexion</button></div>
       </header>
-      <div className="dash-heading"><div><p className="eyebrow"><span className="live-dot" /> VOTRE CARNET DE CHASSE</p><h1>La prochaine rencontre<br />sera peut-être <em>la bonne.</em></h1></div><div className="date-stamp">✳ <span>Chaque rencontre<br />a son importance.</span></div></div>
+      <div className="dash-heading"><div><p className="eyebrow"><span className="live-dot" /> VOTRE CARNET DE CHASSE</p><h1>Votre shiny est<br /><em>presque là !</em></h1></div><div className="date-stamp">✳ <span>Chaque rencontre<br />a son importance.</span></div></div>
       <div className="dashboard-grid">
         <section className="panel hunt-panel">
           <div className="panel-heading"><div><span className="section-index">01 / MA CHASSE</span><h2>Rencontres</h2></div><button className="reset-button" onClick={() => setCount(0)}>↺ Remettre à zéro</button></div>

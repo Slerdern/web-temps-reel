@@ -3,6 +3,7 @@ import { NestFactory } from "@nestjs/core";
 import cookieParser from "cookie-parser";
 import helmet from "helmet";
 import { AppModule } from "./app.module";
+import { getAllowedOrigins } from "./cors";
 
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);
@@ -10,7 +11,7 @@ async function bootstrap() {
   app.use(cookieParser());
   app.setGlobalPrefix("api");
   app.enableCors({
-    origin: process.env.WEB_ORIGIN ?? "http://localhost:5173",
+    origin: getAllowedOrigins(),
     credentials: true
   });
   await app.listen(Number(process.env.API_PORT ?? 4000), "0.0.0.0");

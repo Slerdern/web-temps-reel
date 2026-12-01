@@ -30,6 +30,8 @@ Le dépôt est un monorepo npm. `@shiny/shared` est compilé avant l’API et le
 | Docker Compose | `docker-compose.yml` | Démarrage coordonné de PostgreSQL, API et site |
 | Nginx | `apps/web/nginx.conf` | Site statique et proxy HTTP/WebSocket vers l’API |
 
+Le port hôte du site n’est pas fixé : Docker choisit un port local disponible et ne publie que l’interface de loopback. PostgreSQL et l’API restent uniquement sur le réseau interne Compose. Pour découvrir l’adresse du site après le démarrage, lancer `docker compose port web 80` ; l’URL affichée (par exemple `http://127.0.0.1:49153`) peut être ouverte dans le navigateur.
+
 ### Authentification et sécurité
 
 - L’inscription impose un nom de dresseur unique et un mot de passe de 10 à 72 caractères.
@@ -92,7 +94,13 @@ L’historique est chargé par lots de 100 messages : l’interface permet de re
    docker compose up --build
    ```
 
-5. Ouvrir [http://localhost](http://localhost). Le service ponctuel `api-migrate` attend que PostgreSQL soit prêt et applique le schéma Prisma avant le démarrage de l’API ; l’image d’exécution de l’API ne contient pas les outils de développement/migration.
+5. Trouver le port web choisi automatiquement :
+
+   ```powershell
+   docker compose port web 80
+   ```
+
+6. Ouvrir dans le navigateur l’adresse affichée, par exemple `http://127.0.0.1:49153`. Le service ponctuel `api-migrate` attend que PostgreSQL soit prêt et applique le schéma Prisma avant le démarrage de l’API ; l’image d’exécution de l’API ne contient pas les outils de développement/migration.
 
 Pour arrêter les conteneurs sans supprimer les données :
 
@@ -108,7 +116,7 @@ docker compose down -v
 
 ### Démarrage local sans conteneur applicatif
 
-PostgreSQL doit être démarré localement et le `.env` doit contenir un `DATABASE_URL` correspondant à votre instance, `JWT_SECRET` (32 caractères minimum), `API_PORT=4000`, `WEB_ORIGIN=http://localhost:5173` et `NODE_ENV=development`.
+PostgreSQL doit être démarré localement et le `.env` doit contenir un `DATABASE_URL` correspondant à votre instance, `JWT_SECRET` (32 caractères minimum), `API_PORT=4000`, `WEB_ORIGIN=http://localhost:5173` et `NODE_ENV=development`. En dehors de Docker, le serveur API et Vite utilisent ces ports de développement par défaut ; vérifiez leur disponibilité avant de démarrer plusieurs projets simultanément.
 
 Pour generer le JWT_SECRET : 
 
@@ -130,7 +138,11 @@ npm run dev
 
 L’interface est disponible à [http://localhost:5173](http://localhost:5173). Vite transmet `/api` et `/socket.io` à l’API sur le port 4000. Arrêter PostgreSQL ou la commande de développement met fin aux processus locaux.
 
-## 6. Parcours de démonstration
+## 6. Identité visuelle
+
+L’interface utilise une palette blanche et noire, avec le rouge comme accent principal inspiré des Poké Balls : actions, états actifs, compteurs et illustrations. Les fonds restent blancs ou gris très clair pour préserver le contraste et la lisibilité.
+
+## 7. Parcours de démonstration
 
 1. Créer deux comptes dans deux navigateurs ou profils privés.
 2. Dans le tableau de chasse, essayer `+1`, `+5`, la décrémentation, la remise à zéro et un taux `1/256`.
@@ -138,7 +150,7 @@ L’interface est disponible à [http://localhost:5173](http://localhost:5173). 
 4. Déclarer une trouvaille depuis un compte ; l’annonce est enregistrée et apparaît sur l’autre tableau via le long polling.
 5. Redémarrer l’API sans supprimer le volume PostgreSQL : les messages et annonces sont toujours présents.
 
-## 7. Limites et suites possibles
+## 8. Limites et suites possibles
 
 - L’API suppose une seule origine configurée et une instance applicative simple ; pour plusieurs instances Socket.IO, ajouter un adaptateur partagé (par exemple Redis) et une gestion explicite de la présence.
 - La boucle de long polling effectue une vérification base de données par seconde et par requête en attente. Un `LISTEN/NOTIFY`, un broker ou une file d’événements serait préférable sous charge élevée.
