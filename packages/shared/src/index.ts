@@ -67,6 +67,7 @@ export interface PokemonCatalogEntry {
     en: string;
   };
   sprite: string | null;
+  shinySprite: string | null;
 }
 
 export interface CollectedPokemon {

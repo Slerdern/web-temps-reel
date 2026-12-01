@@ -73,6 +73,7 @@ export class PokemonService {
         const frenchName = item.name.fr;
         const englishName = item.name.en;
         const sprite = item.sprites.regular;
+        const shinySprite = item.sprites.shiny;
         if (
           typeof id !== "number" || !Number.isInteger(id) || id < 1 || id > 1025 ||
           typeof generation !== "number" || !Number.isInteger(generation) || generation < 1 || generation > 9 ||
@@ -82,7 +83,8 @@ export class PokemonService {
           id,
           generation,
           names: { fr: frenchName, en: englishName },
-          sprite: typeof sprite === "string" ? sprite : null
+          sprite: typeof sprite === "string" ? sprite : null,
+          shinySprite: typeof shinySprite === "string" ? shinySprite : null
         }];
       });
 

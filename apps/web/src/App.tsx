@@ -623,6 +623,7 @@ function HuntDashboard({
                 {pokemon.map((entry) => {
                   const isCollected = collectedIds.has(entry.id);
                   const name = localizedName(entry);
+                  const sprite = isCollected ? entry.shinySprite ?? entry.sprite : entry.sprite;
                   return (
                     <button
                       type="button"
@@ -634,7 +635,9 @@ function HuntDashboard({
                       disabled={savingPokemon}
                       onClick={() => void (isCollected ? removePokemon(entry.id) : addPokemon(entry))}
                     >
-                      {entry.sprite ? <img src={entry.sprite} alt="" loading="lazy" /> : <span className="pokedex-placeholder">✧</span>}
+                      {sprite
+                        ? <img src={sprite} alt="" loading="lazy" />
+                        : <span className="pokedex-placeholder">✧</span>}
                       <span className="pokedex-number">#{String(entry.id).padStart(4, "0")}</span>
                       <span className="pokedex-name">{name}</span>
                       {isCollected && <span className="pokedex-check" aria-hidden="true">✓</span>}
